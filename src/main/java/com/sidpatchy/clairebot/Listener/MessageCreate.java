@@ -89,14 +89,21 @@ public class MessageCreate implements MessageCreateListener {
                 break;
             }
         }
-
+        
         // Zerfas react
         for (String trigger : Main.getZerfas()) {
-            String regex = ".*\\b" + Pattern.quote(trigger.toUpperCase()) + "\\b.*"; // match trigger led/followed by anything
-            if (messageContent.toUpperCase().matches(regex)) {
-                Server zerfasEmojiServer = event.getApi().getServerById(Main.getZerfasEmojiServerID()).orElse(null);
-                Emoji zerfasEmoji = zerfasEmojiServer.getCustomEmojiById(Main.getZerfasEmojiID()).orElse(null);
+            Pattern pattern = Pattern.compile(
+                    "\\b" + Pattern.quote(trigger) + "\\b",
+                    Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE
+            );
+
+            if (pattern.matcher(messageContent).find()) {
+                Server zerfasEmojiServer = event.getApi()
+                        .getServerById(Main.getZerfasEmojiServerID()).orElse(null);
+                Emoji zerfasEmoji = zerfasEmojiServer
+                        .getCustomEmojiById(Main.getZerfasEmojiID()).orElse(null);
                 message.addReactions(zerfasEmoji);
+                break;
             }
         }
 
