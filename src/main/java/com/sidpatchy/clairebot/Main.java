@@ -49,7 +49,7 @@ import java.util.jar.JarFile;
  * along with this program.  If not, see <<a href="https://www.gnu.org/licenses/">...</a>>.
  *
  * @since April 2020
- * @version 3.4.0-SNAPSHOT
+ * @version 3.4.1
  * @author Sidpatchy
  */
 public class Main {

@@ -89,7 +89,7 @@ public class MessageCreate implements MessageCreateListener {
                 break;
             }
         }
-        
+
         // Zerfas react
         for (String trigger : Main.getZerfas()) {
             Pattern pattern = Pattern.compile(
